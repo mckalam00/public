@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="marina-bay">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +25,8 @@
       --gray-500: #64748b;
       --gray-700: #334155;
       --white: #ffffff;
+      --orange-dark: #ea580c;
+      --slate-dark: #1e293b;
       --font: 'Apple SD Gothic Neo', 'AppleSDGothicNeo-Regular', 'Malgun Gothic', 'MalgunGothic', 'Noto Sans KR', '나눔고딕', sans-serif;
     }
 
@@ -79,7 +81,7 @@
 
     /* ===================== HERO ===================== */
     .hero {
-      background: linear-gradient(150deg, var(--navy-dark) 0%, var(--navy) 60%, #2a4a8f 100%);
+      background: linear-gradient(150deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-light) 100%);
       padding: 0;
       position: relative;
       overflow: hidden;
@@ -164,7 +166,7 @@
       gap: 8px;
       background: rgba(249, 115, 22, 0.2);
       border: 1px solid rgba(249, 115, 22, 0.5);
-      color: #fb923c;
+      color: var(--orange-light);
       font-size: 13px;
       font-weight: 700;
       padding: 6px 14px;
@@ -465,7 +467,7 @@
     }
 
     .target-card.suppliers {
-      background: linear-gradient(135deg, #1e293b 0%, var(--gray-700) 100%);
+      background: linear-gradient(135deg, var(--slate-dark) 0%, var(--gray-700) 100%);
       color: #fff;
     }
 
@@ -644,7 +646,7 @@
 
     /* ===================== CTA ===================== */
     .cta-section {
-      background: linear-gradient(135deg, var(--orange) 0%, #ea580c 100%);
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
       padding: 0;
     }
 
@@ -746,6 +748,7 @@
       .revenue-cards { grid-template-columns: 1fr 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="themes/marina-bay.css" />
 </head>
 <body>
 
@@ -763,7 +766,7 @@
       <!-- 로고 파일이 없을 경우 텍스트 로고 표시 -->
       <div class="logo-fallback" style="display:none;">
         <svg class="logo-circle" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="28" cy="28" r="27" fill="#1a3671" stroke="#8fafd4" stroke-width="2"/>
+          <circle cx="28" cy="28" r="27" style="fill: var(--navy)" stroke="#8fafd4" stroke-width="2"/>
           <line x1="28" y1="4" x2="28" y2="52" stroke="white" stroke-width="1.5"/>
           <line x1="4" y1="28" x2="52" y2="28" stroke="white" stroke-width="1.5"/>
           <line x1="8" y1="8" x2="48" y2="48" stroke="white" stroke-width="1.5"/>

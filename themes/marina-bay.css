@@ -1,0 +1,60 @@
+/*
+ * Marina Bay theme
+ * Inspired by the bay at dusk: deep night-water navy, harbor teal,
+ * sunset amber, and the magenta glow of the garden lights.
+ *
+ * Usage: <link rel="stylesheet" href="themes/marina-bay.css">
+ *        and set <html data-theme="marina-bay">.
+ * Remove the data-theme attribute to fall back to each page's default palette.
+ * Only CSS custom properties are overridden, so page layouts are untouched.
+ */
+
+/* ---------- shared palette ---------- */
+html[data-theme="marina-bay"] {
+  --mb-night: #0a1f33;     /* bay at night */
+  --mb-deep: #0e3a52;      /* deep water */
+  --mb-harbor: #15607a;    /* harbor blue */
+  --mb-teal: #137c8b;      /* primary teal (white text ≥ 4.5:1) */
+  --mb-teal-ink: #0f6674;  /* teal for text on light backgrounds */
+  --mb-lagoon: #0f8a8f;
+  --mb-sunset: #e8772e;    /* accent amber-orange */
+  --mb-sunset-dark: #c95f1c;
+  --mb-amber: #f4a63a;
+  --mb-bloom: #a23b8c;     /* garden-light magenta */
+  --mb-mist: #e3f2f4;
+  --mb-mist-soft: #f1f8f9;
+  --mb-mist-border: #b5dce1;
+}
+
+/* ---------- gongsaero-90day-strategy.html tokens ---------- */
+html[data-theme="marina-bay"] {
+  --primary: var(--mb-teal);
+  --primary-dark: var(--mb-deep);
+  --accent: var(--mb-sunset);
+  --purple: var(--mb-bloom);
+  --teal: var(--mb-lagoon);
+  --gray-900: var(--mb-night);
+
+  --primary-ink: var(--mb-teal-ink);
+  --primary-deep: var(--mb-deep);
+  --primary-navy: var(--mb-deep);
+  --primary-soft: var(--mb-mist);
+  --primary-softer: var(--mb-mist-soft);
+  --primary-border: var(--mb-mist-border);
+  --hero-from: var(--mb-night);
+}
+
+/* ---------- gongsaero-detail-page.html tokens ---------- */
+html[data-theme="marina-bay"] {
+  --navy: var(--mb-deep);
+  --navy-dark: var(--mb-night);
+  --navy-light: var(--mb-harbor);
+  --orange: var(--mb-sunset);
+  --orange-light: var(--mb-amber);
+  --orange-dark: var(--mb-sunset-dark);
+  --slate-dark: #13293a;
+  --gray-100: #f4f8fa;
+  --gray-200: #dce6ec;
+  --gray-500: #5b7283;
+  --gray-700: #2c4352;
+}
