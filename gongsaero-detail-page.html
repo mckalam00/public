@@ -27,6 +27,8 @@
       --white: #ffffff;
       --orange-dark: #ea580c;
       --slate-dark: #1e293b;
+      --orange-rgb: 249, 115, 22;
+      --navy-rgb: 26, 54, 113;
       --font: 'Apple SD Gothic Neo', 'AppleSDGothicNeo-Regular', 'Malgun Gothic', 'MalgunGothic', 'Noto Sans KR', '나눔고딕', sans-serif;
     }
 
@@ -93,7 +95,7 @@
       top: -100px; right: -100px;
       width: 500px; height: 500px;
       border-radius: 50%;
-      background: rgba(249, 115, 22, 0.08);
+      background: rgba(var(--orange-rgb), 0.08);
     }
 
     .hero::after {
@@ -164,8 +166,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(249, 115, 22, 0.2);
-      border: 1px solid rgba(249, 115, 22, 0.5);
+      background: rgba(var(--orange-rgb), 0.2);
+      border: 1px solid rgba(var(--orange-rgb), 0.5);
       color: var(--orange-light);
       font-size: 13px;
       font-weight: 700;
@@ -329,7 +331,7 @@
     }
 
     .feature-card:hover {
-      box-shadow: 0 8px 30px rgba(26, 54, 113, 0.12);
+      box-shadow: 0 8px 30px rgba(var(--navy-rgb), 0.12);
       transform: translateY(-4px);
     }
 
@@ -437,7 +439,7 @@
 
     .step-tag {
       display: inline-block;
-      background: rgba(249, 115, 22, 0.1);
+      background: rgba(var(--orange-rgb), 0.1);
       color: var(--orange);
       font-size: 11px;
       font-weight: 700;
@@ -1010,7 +1012,7 @@
 <!-- ===================== BENEFITS ===================== -->
 <section class="benefits-bg">
   <div class="section">
-    <div class="tag" style="background:rgba(249,115,22,0.15); color:var(--orange);">도입 효과</div>
+    <div class="tag" style="background:rgba(var(--orange-rgb), 0.15); color:var(--orange);">도입 효과</div>
     <h2 class="section-title">숫자로 증명하는<br><em>공새로</em>의 가치</h2>
     <p class="section-sub" style="color:rgba(255,255,255,0.6);">실제 POC 사례 기반 데이터입니다.</p>
 

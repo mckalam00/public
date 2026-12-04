@@ -28,6 +28,10 @@
       --primary-softer: #eff6ff;
       --primary-border: #bfdbfe;
       --hero-from: #0f172a;
+      --accent-rgb: 249, 115, 22;
+      --agent-rgb: 124, 58, 237;
+      --agent-border-rgb: 167, 139, 250;
+      --agent-text: #c4b5fd;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Apple SD Gothic Neo','Noto Sans KR',-apple-system,sans-serif; background: var(--gray-50); color: var(--gray-800); line-height: 1.6; }
@@ -37,15 +41,15 @@
       background: linear-gradient(135deg,var(--hero-from) 0%,var(--primary-navy) 60%,var(--primary) 100%);
       color: white; padding: 60px 40px 48px; position: relative; overflow: hidden;
     }
-    header::before { content:''; position:absolute; top:-60px; right:-60px; width:320px; height:320px; background:rgba(249,115,22,.15); border-radius:50%; }
+    header::before { content:''; position:absolute; top:-60px; right:-60px; width:320px; height:320px; background:rgba(var(--accent-rgb),.15); border-radius:50%; }
     .header-inner { max-width:1100px; margin:0 auto; position:relative; z-index:1; }
-    .header-badge { display:inline-block; background:rgba(249,115,22,.9); color:white; font-size:11px; font-weight:700; letter-spacing:2px; padding:4px 12px; border-radius:20px; margin-bottom:16px; text-transform:uppercase; }
+    .header-badge { display:inline-block; background:rgba(var(--accent-rgb),.9); color:white; font-size:11px; font-weight:700; letter-spacing:2px; padding:4px 12px; border-radius:20px; margin-bottom:16px; text-transform:uppercase; }
     header h1 { font-size:42px; font-weight:800; line-height:1.2; margin-bottom:12px; }
-    header h1 span { color:#f97316; }
+    header h1 span { color:var(--accent); }
     header p.subtitle { font-size:16px; color:rgba(255,255,255,.75); max-width:640px; }
     .header-meta { margin-top:28px; display:flex; gap:16px; flex-wrap:wrap; }
     .meta-chip { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); color:rgba(255,255,255,.9); font-size:12px; padding:5px 12px; border-radius:8px; }
-    .agent-badge { background:rgba(124,58,237,.4); border:1px solid rgba(167,139,250,.5); color:#c4b5fd; font-size:11px; padding:4px 10px; border-radius:20px; display:inline-flex; align-items:center; gap:5px; }
+    .agent-badge { background:rgba(var(--agent-rgb),.4); border:1px solid rgba(var(--agent-border-rgb),.5); color:var(--agent-text); font-size:11px; padding:4px 10px; border-radius:20px; display:inline-flex; align-items:center; gap:5px; }
 
     /* ── Layout ── */
     main { max-width:1100px; margin:0 auto; padding:48px 24px; }
@@ -93,7 +97,7 @@
     .highlight-box p { font-size:14px; color:rgba(255,255,255,.8); line-height:1.7; }
     .highlight-items { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; margin-top:20px; }
     .highlight-item { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:10px; padding:14px 16px; }
-    .highlight-item .h-num { font-size:26px; font-weight:800; color:#f97316; }
+    .highlight-item .h-num { font-size:26px; font-weight:800; color:var(--accent); }
     .highlight-item .h-lbl { font-size:12px; color:rgba(255,255,255,.7); margin-top:2px; }
 
     /* ── Agent Insight Section ── */
@@ -424,7 +428,7 @@
           <p class="insight-lead">건설 B2B 바이럴은 <strong>"강제적 네트워크 참여"</strong> 구조로 설계해야 한다. POSCO가 공새로 포털을 통해 입찰을 올리면 기존 거래 공급사들은 "공새로에 등록하지 않으면 입찰 참여 불가" 상황이 된다. 이것이 공급사 자동 유입의 핵심 트리거다. <strong>건설사 1곳 = 연계 공급사 200~500개사라는 승수 효과</strong>가 발생한다. Coupa·Ariba가 글로벌에서 이 방식으로 시장을 장악했다.</p>
         </div>
         <div style="flex-shrink:0;text-align:center;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px 16px;min-width:120px">
-          <div style="font-size:28px;font-weight:800;color:#f97316">150</div>
+          <div style="font-size:28px;font-weight:800;color:var(--accent)">150</div>
           <div style="font-size:11px;color:#9a3412">앵커당 공급사<br>K-Factor 목표</div>
         </div>
       </div>

@@ -42,6 +42,12 @@ html[data-theme="marina-bay"] {
   --primary-softer: var(--mb-mist-soft);
   --primary-border: var(--mb-mist-border);
   --hero-from: var(--mb-night);
+
+  /* rgb triplets for translucent glows and agent chips */
+  --accent-rgb: 232, 119, 46;       /* = --mb-sunset */
+  --agent-rgb: 162, 59, 140;        /* = --mb-bloom */
+  --agent-border-rgb: 214, 130, 196;
+  --agent-text: #f3c6e8;
 }
 
 /* ---------- gongsaero-detail-page.html tokens ---------- */
@@ -53,6 +59,8 @@ html[data-theme="marina-bay"] {
   --orange-light: var(--mb-amber);
   --orange-dark: var(--mb-sunset-dark);
   --slate-dark: #13293a;
+  --orange-rgb: 232, 119, 46;       /* = --mb-sunset */
+  --navy-rgb: 14, 58, 82;           /* = --mb-deep */
   --gray-100: #f4f8fa;
   --gray-200: #dce6ec;
   --gray-500: #5b7283;
