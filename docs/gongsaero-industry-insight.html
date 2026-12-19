@@ -404,8 +404,8 @@ tr:nth-child(even) td{background:#F8F9FD}
   <div class="ph"><div class="sec"><b>10</b> EXIT ROADMAP</div><div class="tag">2026 – 2031</div></div>
   <h2>3단계 로드맵: <em>증명 → 수익화 → EXIT</em></h2>
   <div class="grid g3" style="margin-bottom:8px">
-    <div class="card"><span class="pill">Stage 1 · 2026~27</span><p style="margin-top:3px"><b>데이터 플랫폼 증명</b> — 매출 76→155억, 순매출 공개, 본사 유료 3~5곳, 회계 정리 · 시리즈 A</p></div>
-    <div class="card p"><span class="pill p">Stage 2 · 2027~28</span><p style="margin-top:3px"><b>AI·금융 수익화</b> — 선정산 상품, Gain-share, 자율발주, 산업현장 확장 · 시리즈 B</p></div>
+    <div class="card"><span class="pill">Stage 1 · 2026~27</span><p style="margin-top:3px"><b>데이터 플랫폼 증명</b> — 매출 76→155억, 순매출 공개, 본사 유료 3~5곳, 회계 정리 · 시리즈 A-2 (SI 전략적 투자)</p></div>
+    <div class="card p"><span class="pill p">Stage 2 · 2027~28</span><p style="margin-top:3px"><b>AI·금융 수익화</b> — 선정산 상품, Gain-share, 자율발주, 산업현장 확장 · 시리즈 B (2029.1)</p></div>
     <div class="card dark"><span class="pill" style="background:#fff">Stage 3 · 2029~31</span><p style="margin-top:3px"><b>EXIT</b> — 기술특례 상장(메인) / 전략적 M&amp;A(Floor)</p></div>
   </div>
   <div class="card" style="padding:8px 10px"><div class="chart" id="c-gantt"></div>
@@ -659,14 +659,14 @@ put('c-layer-gantt',gantt([
 put('c-gantt',gantt([
  {n:'매출 인식(총액/순액) 회계 정리',s:2026.9,e:2027.3,c:C.navy},
  {n:'KPI 체계(GMV·순매출·리텐션) 공시',s:2027.0,e:2027.6,c:C.navy},
- {n:'시리즈 A',s:2027.4,m:1,lab:'Series A'},
+ {n:'시리즈 A-2 (SI 전략적 투자)',s:2027.4,m:1,lab:'Series A-2 · SI 전략적 투자'},
  {n:'본사 유료 Enterprise tier',s:2027.25,e:2028.3,c:C.royal2,lab:'3~5곳 → 확대'},
  {n:'절감액 공유(Gain-share) 계약',s:2027.5,e:2028.6,c:C.royal2},
  {n:'AI 에이전트 자율발주 상용화',s:2027.75,e:2029.2,c:C.royal2},
  {n:'공급망 금융 (선정산·보증) 파일럿→확대',s:2027.5,e:2029.0,c:C.purple2},
  {n:'산업현장(플랜트·공장) 확장',s:2028.0,e:2029.6,c:C.purple2},
  {n:'데이터 상품 (실거래 단가지수)',s:2028.25,e:2029.8,c:C.purple2},
- {n:'시리즈 B',s:2028.6,m:1,lab:'Series B'},
+ {n:'시리즈 B',s:2029.04,m:1,lab:'Series B (2029.1)'},
  {n:'기술평가·상장 준비 (주관사·지정감사)',s:2029.25,e:2030.6,c:C.navy},
  {n:'EXIT: 기술특례 상장 / 전략적 M&A',s:2030.75,m:1,lab:'IPO · M&A'}],{s:2026,e:2032,w:1000,L:250,rh:29,fs:11,today:2026.96}));
 
@@ -691,7 +691,7 @@ put('c-next',gantt([
  {n:'절감액 공유 계약서 템플릿·검증 로직',s:1,e:2.5,c:C.royal2},
  {n:'K-FINCO 선정산 파일럿 협의',s:1,e:3,c:C.purple2},
  {n:'IR 덱: 업종 레이블 \'조달 AI 플랫폼\'으로 개편',s:2,e:3,c:C.purple},
- {n:'시리즈 A 라운드 착수',s:2.85,m:1,lab:''}],{s:0,e:3,w:620,L:230,rh:24,fs:10}).replace(/>([0-2])<\/text>/g,(m,d)=>'>'+['0~30일','31~60일','61~90일'][d]+'</text>'));
+ {n:'시리즈 A-2 (SI) 라운드 착수',s:2.85,m:1,lab:''}],{s:0,e:3,w:620,L:230,rh:24,fs:10}).replace(/>([0-2])<\/text>/g,(m,d)=>'>'+['0~30일','31~60일','61~90일'][d]+'</text>'));
 /* nav active */
 const links=[...document.querySelectorAll('nav a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-40% 0px -55% 0px'});
