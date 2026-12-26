@@ -13,7 +13,12 @@ const length = (s: string): number => [...s].length;
 /** 시간대가 없는 시각은 서버 위치에 따라 달라지므로 받지 않는다. */
 const isInstant = (x: unknown): boolean => isText(x) && /(Z|[+-]\d{2}:\d{2})$/.test(x) && !Number.isNaN(Date.parse(x));
 
+/** 지은이가 그날 직접 채울 자리. 비운 채로 발행 승인하면 막는다. */
+const BLANK = '[직접:';
+const hasBlank = (x: Json): boolean => [x.caption, ...(Array.isArray(x.parts) ? x.parts : [])].some(t => typeof t === 'string' && t.includes(BLANK));
+
 const baseErrors = (x: Json): string[] => [
+  ...(x.approved === true && hasBlank(x) ? [`${BLANK} …] 자리를 채운 뒤 승인하세요`] : []),
   ...(isText(x.id) ? [] : ['id가 없습니다']),
   ...(isText(x.pain) ? [] : ['pain(어떤 고민에 답하는 글인지)이 없습니다']),
   ...(typeof x.approved === 'boolean' ? [] : ['approved는 true 또는 false여야 합니다']),

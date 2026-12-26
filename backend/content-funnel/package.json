@@ -8,7 +8,8 @@
     "check": "node src/cli.ts check",
     "preview": "node src/cli.ts publish",
     "publish:live": "node src/cli.ts publish --live",
-    "report": "node src/cli.ts report"
+    "report": "node src/cli.ts report",
+    "hooks": "git config core.hooksPath backend/content-funnel/hooks"
   },
   "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.6.0" }
 }

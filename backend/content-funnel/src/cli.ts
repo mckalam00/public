@@ -1,9 +1,31 @@
-import { loadConfig } from './config.ts';
+import { loadConfig, loadShareConfig } from './config.ts';
 import { pickDue, publishOne } from './publish.ts';
 import { buildReport } from './report.ts';
+import { checkStaged } from './share-check.ts';
+import { approve, listPending } from './share.ts';
 import { loadPosts } from './store.ts';
 
+/** 공개 저장소에 올릴 원고를 보여 주고, 승인번호를 받은 것만 공개 폴더로 옮긴다. */
+const share = async (flags: readonly string[]): Promise<number> => {
+  const config = loadShareConfig(process.env);
+  if (flags[0] === '--approve') {
+    (await approve(flags.slice(1), config, new Date())).forEach(id => console.log(`공개 승인: ${id}`));
+    return 0;
+  }
+  if (flags.length) throw new Error('사용법: share [--approve id:승인번호 ...]');
+  const pending = await listPending(config);
+  pending.forEach(d => console.log(`──── ${d.id}:${d.code}\n${d.text}`));
+  console.log(`승인을 기다리는 원고 ${pending.length}편. 읽은 뒤 share --approve id:승인번호 로 승인하세요.`);
+  return 0;
+};
+
 const main = async ([command, ...flags]: readonly string[]): Promise<number> => {
+  if (command === 'share') return share(flags);
+  if (command === 'share-check') {
+    const blocked = checkStaged(process.env);
+    blocked.forEach(b => console.error(`커밋 막음: ${b}`));
+    return blocked.length ? 1 : 0;
+  }
   const config = loadConfig(process.env);
   const { posts, problems } = await loadPosts(config.contentDir);
   problems.forEach(p => console.error(`확인 필요: ${p}`));
@@ -36,7 +58,7 @@ const main = async ([command, ...flags]: readonly string[]): Promise<number> => 
       return 0;
     }
     default:
-      console.error('사용법: node src/cli.ts <check | publish [--live] | report>');
+      console.error('사용법: node src/cli.ts <check | publish [--live] | report | share [--approve id:승인번호 ...] | share-check>');
       return 1;
   }
 };

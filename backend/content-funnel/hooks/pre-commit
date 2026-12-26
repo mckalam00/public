@@ -1,0 +1,4 @@
+#!/bin/sh
+# 공개 승인이 없는 원고가 커밋되는 것을 막는다. 켜기: npm run hooks
+cd "$(git rev-parse --show-toplevel)/backend/content-funnel" || exit 1
+exec node --env-file=.env.example src/cli.ts share-check

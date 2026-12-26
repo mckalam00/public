@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import type { Account, Config } from './types.ts';
 
 type Env = Readonly<Record<string, string | undefined>>;
@@ -18,6 +19,13 @@ const account = (env: Env, prefix: string): Account | null => {
   if (!userId && !token) return null;
   if (!base || !userId || !token) throw new Error(`${prefix}_API_BASE, _USER_ID, _ACCESS_TOKEN을 모두 채우세요.`);
   return { base: base.replace(/\/$/, ''), userId, token };
+};
+
+export type ShareConfig = Readonly<{ contentDir: string; sharedDir: string; approvalsFile: string }>;
+export const loadShareConfig = (env: Env): ShareConfig => {
+  const config = { contentDir: required(env, 'CONTENT_DIR'), sharedDir: required(env, 'SHARED_DIR'), approvalsFile: required(env, 'APPROVALS_FILE') };
+  if (resolve(config.contentDir) === resolve(config.sharedDir)) throw new Error('CONTENT_DIR과 SHARED_DIR은 다른 폴더여야 합니다.');
+  return config;
 };
 
 export const loadConfig = (env: Env): Config => ({
