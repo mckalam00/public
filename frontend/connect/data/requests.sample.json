@@ -1,0 +1,7 @@
+[
+{"id": "s1", "equipmentId": "ex-06w-1", "buyer": "예시건설 A", "site": "평택 물류센터 신축", "work": "우수관로 터파기 80m", "from": 4, "to": 8},
+{"id": "s2", "equipmentId": "ex-06w-1", "buyer": "예시건설 B", "site": "안산 공장 증축", "work": "기초 터파기, 잔토 상차", "from": 7, "to": 8},
+{"id": "s3", "equipmentId": "ex-08w-1", "buyer": "예시건설 C", "site": "김포 도로 확장", "work": "흙막이 보조, 굴착", "from": 10, "to": 12},
+{"id": "s4", "equipmentId": "ex-02w-1", "buyer": "예시건설 A", "site": "서울 상가 리모델링", "work": "협소부 굴착", "from": 6, "to": 9},
+{"id": "s5", "equipmentId": "dump-25-1", "buyer": "예시건설 D", "site": "화성 택지 조성", "work": "잔토 운반", "from": 8, "to": 11}
+]

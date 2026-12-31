@@ -48,7 +48,7 @@ export const card = (e: Equipment, rate: number, cal: Calendar): string => {
         <span class="ok">${esc(e.insurance.property)}</span>
         <span class="${e.insurance.workersComp ? 'ok' : 'warn'}">산재보험 ${e.insurance.workersComp ? '가입' : '미가입'}</span></p>
       ${strip(e, cal)}
-      <p class="next">가장 빠른 예약 <b>${nextText}</b></p>
+      <p class="next">가장 빠른 예약 <b>${nextText}</b>${e.confirmedOn ? `<br>업체가 ${shortDate(e.confirmedOn)}에 일정 확인` : ''}</p>
       <div class="foot"><p><b>${won(e.rates.day)}</b> / 일<br><small>기사 포함, VAT 별도</small></p>
         <button class="go" data-act="open" data-v="${esc(e.id)}" data-k="open-${esc(e.id)}" aria-label="${esc(e.name)} 일정 선택">일정 선택</button></div>
     </div></li>`;

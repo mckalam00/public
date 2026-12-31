@@ -1,0 +1,60 @@
+.suphead{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:12px 24px;align-items:end}
+.suphead h2{margin:0}
+.suphead label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.sup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:36px;padding-block:24px 56px;align-items:start}
+.sup h3{font-size:21px;font-weight:800;margin-bottom:10px}
+.sup h4{font-size:18px}
+#fleet,#inbox{margin-bottom:26px}
+.inbox li{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;display:grid;gap:8px;font-size:15px}
+.inbox li.pending{border:2px solid var(--orange)}
+.inbox li.declined{color:var(--sub)}
+.inbox b{font-size:17px}
+.sup em{font-style:normal;font-size:14px;font-weight:700}
+.inbox .yes{color:var(--ok)}
+.inbox .alert{margin:0}
+.inbox .link{justify-self:start}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.ghost{min-height:44px;border:1px solid #b9c3d6;border-radius:8px;padding:0 14px;font-weight:600;background:#fff}
+.ghost:hover:enabled{border-color:var(--navy)}
+.ghost:disabled{opacity:.45}
+.reasons{display:flex;flex-wrap:wrap;gap:6px}
+.reasons button:not(.link){min-height:44px;border-radius:8px;padding:0 12px;background:#fff0e5;color:#7a2a06;font-weight:600}
+.reasons .link{padding:0 8px}
+.fleet{display:grid;gap:10px}
+.fleet>button{display:grid;gap:6px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px}
+.fleet>button:hover{border-color:var(--navy)}
+.fleet>[aria-pressed=true]{border:2px solid var(--navy);background:var(--tint)}
+.fleet .row{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.fleet .row>b{font-size:17px}
+.fleet em{color:#a34408}
+#edhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#edhead h3{flex:1 1 200px;margin:0}
+.tools3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.tools3 button{min-height:48px;border:1px solid #b9c3d6;border-radius:8px;font-weight:600;font-size:15px;padding:0 6px;display:flex;align-items:center;justify-content:center;gap:7px}
+.tools3 [aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tools3 i,.blocks i,.askkey{flex:none;width:14px;height:14px;border-radius:3px}
+.tools3 i{outline:1px solid #fff}
+.tools3 i.off,.blocks i.off{background:#c9b8a0}
+.askkey{display:inline-block;border:2px solid var(--orange);margin-right:6px;vertical-align:-2px}
+i.fixed{background:var(--orange)}
+#supcal .num{min-height:28px;font-size:14px;font-weight:700;border-radius:4px}
+#supcal .num:hover:enabled{background:#e9eef8}
+#supcal .hol .num,#supcal .cell:last-child .num{color:var(--warn)}
+#supcal .s{min-height:32px;line-height:32px}
+#supcal .s.booked{text-decoration:none;background:#cfd6e3;color:var(--ink)}
+#supcal .s.off{background:#f1e8da;color:#5e4a2c}
+#supcal .s.fixed{background:var(--orange);color:#1b0d00;font-weight:700}
+#supcal .s.asked{box-shadow:inset 0 0 0 2px var(--orange)}
+#bulk{background:var(--tint);border-radius:12px;padding:16px;margin-block:12px 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+#bulk h4,#bulk fieldset{grid-column:1/-1}
+#bulk>label{display:grid;gap:4px;font-size:14px;font-weight:600}
+#bulk>label:nth-of-type(4){grid-column:span 2}
+#bulk .go{order:9;padding:0 10px}
+#bulk fieldset{order:8;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px}
+#bulk legend{font-size:14px;font-weight:600;padding:0}
+#bulk fieldset label{display:flex;align-items:center;gap:6px;min-height:44px}
+#bulk fieldset input{width:20px;height:20px;accent-color:var(--navy)}
+.blocks li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:48px;font-size:15px}
+.blocks span{flex:1}
+@media(max-width:860px){.sup{grid-template-columns:minmax(0,1fr)}.suphead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){nav{width:100%;justify-content:space-between;gap:0}nav a{padding:0 8px;font-size:15px}#bulk{grid-template-columns:repeat(2,minmax(0,1fr))}#bulk>label:nth-of-type(4){grid-column:span 1}#bulk .go{grid-column:1/-1}.tools3 button{font-size:14px}}

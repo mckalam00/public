@@ -13,6 +13,8 @@ export const makeCalendar = (today: string, config: Config, holidays: Record<str
 
 export const statusOf = (e: Equipment, cal: Calendar, date: string, half: Half): SlotStatus => {
   if (date < cal.first || date > cal.last) return 'closed';
+  const mark = e.marks?.[slot(date, half)];
+  if (mark) return mark.s;
   if ((weekday(date) === 0 && !e.worksSunday) || cal.holidays[date]) return 'off';
   const n = diffDays(cal.today, date);
   return e.busy.some(b => n >= b.from && n <= b.to && (b.slot === 'all' || b.slot === half)) ? 'booked' : 'open';

@@ -8,6 +8,15 @@ export const el = <T extends HTMLElement>(id: string, type: new () => T): T => {
   return node;
 };
 
+let timer = 0;
+export const say = (msg: string): void => {
+  const toast = el('toast', HTMLElement);
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(timer);
+  timer = setTimeout(() => toast.classList.remove('show'), 4000);
+};
+
 /** innerHTML 교체 후 키보드 포커스를 같은 data-k 요소로 되돌린다 */
 export const patch = (node: HTMLElement, html: string): void => {
   const active = document.activeElement;
