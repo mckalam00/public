@@ -1,5 +1,6 @@
 {
   "equipmentUrl": "data/equipment.sample.json",
+  "placesUrl": "data/places.json",
   "holidaysUrl": "data/holidays.json",
   "requestsUrl": "data/requests.sample.json",
   "leadDays": 1,
@@ -13,5 +14,11 @@
     "단가 협의 필요",
     "장비 정비 중",
     "기타"
-  ]
+  ],
+  "radiusKm": [
+    30,
+    50,
+    100
+  ],
+  "defaultRadiusKm": 50
 }

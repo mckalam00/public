@@ -3,6 +3,7 @@ import { art } from './art.js';
 import { UNITS } from './calendar.js';
 import { addDays, monthLabel, monthOf, monthWeeks, range, shortDate, weekdayName } from './date.js';
 import { esc, won } from './dom.js';
+import { distanceKm } from './geo.js';
 import type { Calendar, Equipment, Filters } from './types.js';
 
 const STRIP_DAYS = 14;
@@ -16,22 +17,27 @@ export const strip = (e: Equipment, cal: Calendar): string => {
   return `<div class="strip" aria-hidden="true">${cells}</div>`;
 };
 
-export const rank = (list: Equipment[], f: Filters, cal: Calendar): { e: Equipment; rate: number }[] => {
+export interface Found { e: Equipment; rate: number; km: number }
+
+/** 현장으로 출동 가능한 장비만 남기고 일정·거리·단가 순으로 정렬 */
+export const rank = (list: Equipment[], f: Filters, cal: Calendar): Found[] => {
   const [from, to] = f.from <= f.to ? [f.from, f.to] : [f.to, f.from];
   return list
-    .filter(e => !f.region || e.regions.includes(f.region))
+    .filter(e => e.regions.includes(f.site.region))
     .filter(e => !f.size || e.size === f.size)
     .filter(e => e.year >= f.minYear)
     .filter(e => !f.noAccident || e.operator.accidents === 0)
-    .map(e => ({ e, rate: matchRate(e, cal, from, to) }))
+    .map(e => ({ e, rate: matchRate(e, cal, from, to), km: distanceKm(f.site, e) }))
+    .filter(({ km }) => !f.radius || km <= f.radius)
     .filter(({ rate }) => !f.fullOnly || rate === 1)
     .sort((a, b) =>
       f.sort === 'price' ? a.e.rates.day - b.e.rates.day
         : f.sort === 'year' ? b.e.year - a.e.year
-          : b.rate - a.rate || a.e.rates.day - b.e.rates.day);
+          : f.sort === 'near' ? a.km - b.km
+            : b.rate - a.rate || a.km - b.km);
 };
 
-const rateLabel = (rate: number): string =>
+export const rateLabel = (rate: number): string =>
   rate === 1 ? '요청 기간 모두 가능' : rate === 0 ? '요청 기간 마감' : `요청 기간 ${Math.round(rate * 100)}% 가능`;
 
 const rows = (list: [string, string, boolean?][]): string => `<dl class="facts">${list.map(([k, v, warn]) =>
@@ -50,7 +56,7 @@ const miniMonth = (e: Equipment, cal: Calendar, month: string): string => {
     <div class="mmgrid">${['월', '화', '수', '목', '금', '토', '일'].map(w => `<b aria-hidden="true">${w}</b>`).join('')}${monthWeeks(month).flat().map(cell).join('')}</div></div>`;
 };
 
-export const card = (e: Equipment, rate: number, cal: Calendar, from: string): string => {
+export const card = ({ e, rate, km }: Found, cal: Calendar, from: string): string => {
   const next = firstOpen(e, cal);
   const o = e.operator;
   const id = esc(e.id);
@@ -63,7 +69,7 @@ export const card = (e: Equipment, rate: number, cal: Calendar, from: string): s
       <div class="body"><h3>${esc(e.name)}</h3>
         ${rows([['연한', `${e.year}년식, ${age}년차 (${e.hours.toLocaleString('ko-KR')}시간)`], ...e.specs,
           ['부속 장치', e.attachments.join(', ') || '없음'], ['정기검사', until(e.inspectionDays)],
-          ['대여업체', `${e.company} (${e.base})`]])}</div>
+          ['대여업체', `${e.company} (${e.base}, ${km.toFixed(1)}km)`]])}</div>
     </section>
     <section class="body person">
       <h3>${esc(o.name)} <small>경력 ${o.years}년</small></h3>

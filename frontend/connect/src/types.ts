@@ -18,7 +18,7 @@ export interface Operator {
   accidents: number; accidentNote: string; careers: Career[];
 }
 
-export interface Equipment {
+export interface Equipment extends Point {
   id: string; kind: Kind; track: boolean; paint: string;
   name: string; size: string; year: number; hours: number;
   specs: [string, string][]; attachments: string[];
@@ -34,7 +34,12 @@ export interface Equipment {
   confirmedOn?: string;
 }
 
+export interface Point { lat: number; lng: number }
+/** 현장 위치 후보. 실제 서비스에서는 등록된 현장 주소로 바뀐다 */
+export interface Place extends Point { name: string; region: string }
+
 export interface Config {
+  placesUrl: string; radiusKm: number[]; defaultRadiusKm: number;
   equipmentUrl: string; holidaysUrl: string; requestsUrl: string;
   declineReasons: string[]; staleDays: number;
   leadDays: number; monthsAhead: number;
@@ -57,11 +62,11 @@ export interface RequestSeed { id: string; equipmentId: string; buyer: string; s
 export interface Shared { schedule: Schedule; requests: MatchRequest[] }
 
 export interface Filters {
-  region: string; size: string; from: string; to: string;
-  minYear: number; noAccident: boolean; fullOnly: boolean; sort: 'match' | 'price' | 'year';
+  site: Place; radius: number; size: string; from: string; to: string;
+  minYear: number; noAccident: boolean; fullOnly: boolean; sort: 'match' | 'near' | 'price' | 'year';
 }
 
 export interface State {
-  filters: Filters; openId: string | null; unit: Unit; anchor: string | null;
+  filters: Filters; layout: 'map' | 'card'; mapId: string | null; openId: string | null; unit: Unit; anchor: string | null;
   slots: SlotKey[]; viewMonth: string; site: string; work: string;
 }

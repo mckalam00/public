@@ -1,28 +1,35 @@
 import { openDetail, pick } from './actions.js';
 import { calendarView } from './calendar.js';
+import { art } from './art.js';
 import { card, rank } from './cards.js';
 import { addDays, mondayOf } from './date.js';
 import { infoView, summaryView } from './detail.js';
 import { el, esc, patch, say } from './dom.js';
 import { estimate } from './estimate.js';
+import { mapView } from './map.js';
 import { requestsView } from './requests.js';
 import { removeRequest, slotsStillOpen } from './schedule.js';
 import type { Store } from './store.js';
-import type { Calendar, Config, Filters, State } from './types.js';
+import type { Calendar, Config, Filters, Place, State } from './types.js';
 
 /** 건설사 화면: 장비 찾기, 예약, 내 요청 */
-export const mountBuyer = (store: Store, config: Config, cal: Calendar): void => {
+export const mountBuyer = (store: Store, config: Config, cal: Calendar, places: Place[]): void => {
   const monday = addDays(mondayOf(cal.first), 7);
   const input = (id: string): HTMLInputElement => el(id, HTMLInputElement);
   const select = (id: string): HTMLSelectElement => el(id, HTMLSelectElement);
   const dialog = el('detail', HTMLDialogElement);
 
   const uniq = (v: string[]): string[] => [...new Set(v)].sort((a, b) => a.localeCompare(b, 'ko'));
-  const fill = (id: string, all: string, values: string[]): void => {
-    select(id).innerHTML = `<option value="">${all}</option>${values.map(v => `<option>${esc(v)}</option>`).join('')}`;
-  };
-  fill('region', '전국', uniq(store.fleet().flatMap(e => e.regions)));
-  fill('size', '전체 장비', uniq(store.fleet().map(e => e.size)));
+  const sizes = uniq(store.fleet().map(e => e.size));
+  const options = (values: string[]): string => values.map(v => `<option>${esc(v)}</option>`).join('');
+  select('place').innerHTML = options(places.map(p => p.name));
+  select('size').innerHTML = `<option value="">전체 장비</option>${options(sizes)}`;
+  select('radius').innerHTML = `${config.radiusKm.map(r =>
+    `<option value="${r}"${r === config.defaultRadiusKm ? ' selected' : ''}>${r}km 이내</option>`).join('')}<option value="0">거리 제한 없음</option>`;
+  el('sizes', HTMLElement).innerHTML = sizes.map(s => {
+    const e = store.fleet().find(x => x.size === s);
+    return e ? `<li><button data-act="size" data-v="${esc(s)}">${art(e)}<b>${esc(s)}</b></button></li>` : '';
+  }).join('');
   for (const [id, v] of [['from', monday], ['to', addDays(monday, 4)]] as const) {
     Object.assign(input(id), { value: v, min: cal.first, max: cal.last });
   }
@@ -31,16 +38,18 @@ export const mountBuyer = (store: Store, config: Config, cal: Calendar): void =>
     const from = input('from').value || monday;
     const to = input('to').value || from;
     const sort = select('sort').value;
+    const site = places.find(p => p.name === select('place').value) ?? places[0];
+    if (!site) throw new Error('현장 위치 데이터가 없습니다');
     return {
-      region: select('region').value, size: select('size').value,
+      site, radius: Number(select('radius').value), size: select('size').value,
       from: from <= to ? from : to, to: from <= to ? to : from,
       minYear: Number(select('year').value), noAccident: input('safe').checked, fullOnly: input('fullonly').checked,
-      sort: sort === 'price' || sort === 'year' ? sort : 'match',
+      sort: sort === 'near' || sort === 'price' || sort === 'year' ? sort : 'match',
     };
   };
 
   let state: State = {
-    filters: readFilters(), openId: null, unit: 'day', anchor: null, slots: [],
+    filters: readFilters(), layout: 'map', mapId: null, openId: null, unit: 'day', anchor: null, slots: [],
     viewMonth: cal.first.slice(0, 7), site: '', work: '',
   };
   const current = () => store.fleet().find(e => e.id === state.openId);
@@ -48,9 +57,14 @@ export const mountBuyer = (store: Store, config: Config, cal: Calendar): void =>
   const drawList = (): void => {
     const found = rank(store.fleet(), state.filters, cal);
     el('count', HTMLElement).textContent = `조건에 맞는 장비 ${found.length}대`;
+    const chosen = found.find(f => f.e.id === state.mapId) ?? found[0];
+    const onMap = state.layout === 'map' && found.length > 0;
+    for (const b of document.querySelectorAll<HTMLElement>('[data-act=layout]')) b.setAttribute('aria-pressed', String(b.dataset['v'] === state.layout));
+    patch(el('map', HTMLElement), onMap ? mapView(found, state.filters, chosen?.e.id ?? '') : '');
+    const shown = onMap && chosen ? [chosen] : found;
     patch(el('cards', HTMLElement), found.length
-      ? found.map(({ e, rate }) => card(e, rate, cal, state.filters.from)).join('')
-      : '<li class="blank"><h3>조건에 맞는 장비가 없습니다</h3><p>기간을 줄이거나 지역·규격 조건을 풀어 보세요.</p></li>');
+      ? shown.map(f => card(f, cal, state.filters.from)).join('')
+      : '<li class="blank"><h3>조건에 맞는 장비가 없습니다</h3><p>거리를 넓히거나 기간·규격 조건을 풀어 보세요.</p></li>');
   };
   const drawBooking = (): void => {
     const e = current();
@@ -83,6 +97,19 @@ export const mountBuyer = (store: Store, config: Config, cal: Calendar): void =>
       drawBooking();
       dialog.showModal();
       el('dscroll', HTMLElement).scrollTop = 0;
+    } else if (name === 'layout') {
+      state = { ...state, layout: v === 'card' ? 'card' : 'map' };
+      drawList();
+    } else if (name === 'spot') {
+      state = { ...state, mapId: v };
+      drawList();
+      // 좁은 화면에서는 상세 카드가 목록 아래로 밀려 보이지 않으므로 옮겨 준다
+      if (matchMedia('(max-width: 860px)').matches) el('cards', HTMLElement).scrollIntoView();
+    } else if (name === 'size') {
+      select('size').value = v;
+      state = { ...state, filters: readFilters() };
+      drawList();
+      location.hash = '#find';
     } else if (name === 'close') dialog.close();
     else if (name === 'cancel') {
       store.set(removeRequest(store.get(), v));

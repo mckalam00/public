@@ -6,13 +6,16 @@ import { el } from './dom.js';
 import { createStore } from './store.js';
 import { mountSupplier } from './supplier/mount.js';
 
-const VIEWS: Record<string, string> = { '#find': 'view-find', '#requests': 'view-requests', '#supplier': 'view-supplier' };
+const HOME = '#home';
+const VIEWS: Record<string, string> = { [HOME]: 'view-home', '#find': 'view-find', '#requests': 'view-requests', '#supplier': 'view-supplier' };
 
 const route = (): void => {
-  const hash = location.hash in VIEWS ? location.hash : '#find';
+  const hash = location.hash in VIEWS ? location.hash : HOME;
   for (const [key, id] of Object.entries(VIEWS)) el(id, HTMLElement).hidden = key !== hash;
+  el('subnav', HTMLElement).hidden = hash === HOME;
   for (const a of document.querySelectorAll<HTMLAnchorElement>('nav a')) {
-    if (a.hash === hash) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    // 상단 [장비 찾기] 탭은 안쪽 세 화면 어디에 있어도 켜 둔다
+    if (a.id === 'gnb-equipment' ? hash !== HOME : a.hash === hash) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
 };
 
@@ -22,7 +25,7 @@ const start = async (): Promise<void> => {
   const loaded = await loadAll();
   const cal = makeCalendar(localToday(), loaded.config, loaded.holidays);
   const store = createStore(loaded, cal);
-  mountBuyer(store, loaded.config, cal);
+  mountBuyer(store, loaded.config, cal, loaded.places);
   mountSupplier(store, loaded.config, cal);
 };
 
