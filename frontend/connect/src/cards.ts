@@ -1,6 +1,7 @@
 import { firstOpen, HALVES, matchRate, statusOf } from './availability.js';
 import { art } from './art.js';
-import { addDays, range, shortDate, weekdayName } from './date.js';
+import { UNITS } from './calendar.js';
+import { addDays, monthLabel, monthOf, monthWeeks, range, shortDate, weekdayName } from './date.js';
 import { esc, won } from './dom.js';
 import type { Calendar, Equipment, Filters } from './types.js';
 
@@ -33,23 +34,51 @@ export const rank = (list: Equipment[], f: Filters, cal: Calendar): { e: Equipme
 const rateLabel = (rate: number): string =>
   rate === 1 ? '요청 기간 모두 가능' : rate === 0 ? '요청 기간 마감' : `요청 기간 ${Math.round(rate * 100)}% 가능`;
 
-export const card = (e: Equipment, rate: number, cal: Calendar): string => {
+const rows = (list: [string, string, boolean?][]): string => `<dl class="facts">${list.map(([k, v, warn]) =>
+  `<div><dt>${esc(k)}</dt><dd${warn ? ' class="warn"' : ''}>${esc(v)}</dd></div>`).join('')}</dl>`;
+
+/** 카드 안 월 달력. 날짜를 누르면 그날을 시작일로 예약 창이 열린다 */
+const miniMonth = (e: Equipment, cal: Calendar, month: string): string => {
+  const cell = (d: string): string => {
+    if (monthOf(d) !== month) return '<span></span>';
+    const states = HALVES.map(h => statusOf(e, cal, d, h));
+    const says = states.map((s, i) => `${i ? '오후' : '오전'} ${s === 'open' ? '가능' : '불가'}`).join(', ');
+    return `<button data-act="open" data-v="${esc(e.id)}" data-d="${d}" data-k="${esc(e.id)}-${d}" aria-label="${shortDate(d)} ${says}"${states.includes('open') ? '' : ' disabled'}>
+      ${Number(d.slice(8))}${states.map(s => `<i class="${s}"></i>`).join('')}</button>`;
+  };
+  return `<div class="mm"><h4>${monthLabel(month)}</h4>
+    <div class="mmgrid">${['월', '화', '수', '목', '금', '토', '일'].map(w => `<b aria-hidden="true">${w}</b>`).join('')}${monthWeeks(month).flat().map(cell).join('')}</div></div>`;
+};
+
+export const card = (e: Equipment, rate: number, cal: Calendar, from: string): string => {
   const next = firstOpen(e, cal);
   const o = e.operator;
+  const id = esc(e.id);
+  const until = (n: number): string => `${addDays(cal.today, n)}까지`;
   const nextText = next ? `${shortDate(next.slice(0, 10))} ${next.endsWith('am') ? '오전' : '오후'}` : '일정 문의';
+  const age = Number(cal.today.slice(0, 4)) - e.year + 1;
   return `<li class="card">
-    <div class="pic">${art(e)}<em class="${rate === 1 ? 'full' : rate === 0 ? 'none' : 'part'}">${rateLabel(rate)}</em></div>
-    <div class="body">
-      <h3>${esc(e.name)}</h3>
-      <p class="sub">${e.year}년식, 가동 ${e.hours.toLocaleString('ko-KR')}시간, ${esc(e.base)}</p>
-      <dl class="mini">${e.specs.slice(0, 3).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-      <p class="op"><b>${esc(o.name)}</b> 경력 ${o.years}년<br>
-        <span class="${o.accidents ? 'warn' : 'ok'}">최근 3년 사고 ${o.accidents}건</span>
-        <span class="ok">${esc(e.insurance.property)}</span>
-        <span class="${e.insurance.workersComp ? 'ok' : 'warn'}">산재보험 ${e.insurance.workersComp ? '가입' : '미가입'}</span></p>
-      ${strip(e, cal)}
+    <section class="machine">
+      <div class="pic">${art(e)}<em class="${rate === 1 ? 'full' : rate === 0 ? 'none' : 'part'}">${rateLabel(rate)}</em></div>
+      <div class="body"><h3>${esc(e.name)}</h3>
+        ${rows([['연한', `${e.year}년식, ${age}년차 (${e.hours.toLocaleString('ko-KR')}시간)`], ...e.specs,
+          ['부속 장치', e.attachments.join(', ') || '없음'], ['정기검사', until(e.inspectionDays)],
+          ['대여업체', `${e.company} (${e.base})`]])}</div>
+    </section>
+    <section class="body person">
+      <h3>${esc(o.name)} <small>경력 ${o.years}년</small></h3>
+      ${rows([['면허', o.license], ['안전교육', until(o.educationDays)],
+        ['안전사고', `최근 3년 ${o.accidents}건${o.accidentNote ? ` (${o.accidentNote})` : ''}`, o.accidents > 0],
+        ['보험', `대인 ${e.insurance.injury}, ${e.insurance.property}`], ['보험 기간', until(e.insurance.days)],
+        ['산재보험', e.insurance.workersComp ? '가입' : '미가입, 반입 전 확인', !e.insurance.workersComp]])}
+      <h4>현장 시공 연혁</h4>
+      <ul class="career">${o.careers.map(c => `<li><b>${esc(c.site)}</b><span>${esc(c.period)}</span>${esc(c.work)}</li>`).join('')}</ul>
+    </section>
+    <section class="body reserve">
+      ${miniMonth(e, cal, monthOf(from))}
       <p class="next">가장 빠른 예약 <b>${nextText}</b>${e.confirmedOn ? `<br>업체가 ${shortDate(e.confirmedOn)}에 일정 확인` : ''}</p>
-      <div class="foot"><p><b>${won(e.rates.day)}</b> / 일<br><small>기사 포함, VAT 별도</small></p>
-        <button class="go" data-act="open" data-v="${esc(e.id)}" data-k="open-${esc(e.id)}" aria-label="${esc(e.name)} 일정 선택">일정 선택</button></div>
-    </div></li>`;
+      <div class="cunits" role="group" aria-label="${esc(e.name)} 예약 단위">${UNITS.map(([u, name]) =>
+        `<button data-act="open" data-v="${id}" data-u="${u}" data-k="${id}-${u}">${name}</button>`).join('')}</div>
+      <p class="price"><b>${won(e.rates.day)}</b> / 일<br><small>반일 ${won(e.rates.half)}, 월 ${won(e.rates.month)}<br>기사 포함, VAT 별도</small></p>
+    </section></li>`;
 };

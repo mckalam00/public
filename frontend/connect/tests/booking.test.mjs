@@ -46,6 +46,12 @@ test('상세를 열면 검색 기간의 빈 시간만 미리 선택', () => {
   assert.equal(openDetail(s0, e, cal).slots.length, 7);
   assert.equal(matchRate(e, cal, '2027-01-05', '2027-01-08'), 7 / 8);
 });
+test('카드에서 날짜나 단위를 눌러 열기', () => {
+  const d = openDetail(s0, e, cal, undefined, '2027-01-20');
+  assert.deepEqual([d.unit, d.anchor, d.slots.length], ['day', '2027-01-20', 2]);
+  assert.equal(pick(d, e, cal, 'day', '2027-01-22').slots.length, 6);
+  assert.equal(openDetail(s0, e, cal, 'month').unit, 'month');
+});
 test('견적: 종일+반나절, 월대 일할', () => {
   const slots = openSlots(e, cal, range('2027-01-05', '2027-01-08'));
   assert.deepEqual(estimate(e, slots, config), { full: 3, halves: 1, amount: 640, monthly: false });

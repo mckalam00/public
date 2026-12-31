@@ -3,7 +3,7 @@ import { addMonths, monthLabel, monthOf, monthWeeks, shortDate } from './date.js
 import { esc } from './dom.js';
 import type { Calendar, Equipment, Half, SlotKey, SlotStatus, State, Unit } from './types.js';
 
-const UNITS: readonly [Unit, string, string][] = [
+export const UNITS: readonly [Unit, string, string][] = [
   ['half', '오전/오후', '반나절 단위로 원하는 칸을 하나씩 고르세요.'],
   ['day', '일자별', '시작일과 종료일을 차례로 누르세요. 마감일은 자동으로 빠집니다.'],
   ['week', '주차별', '원하는 주의 아무 날이나 누르면 그 주 전체가 선택됩니다.'],

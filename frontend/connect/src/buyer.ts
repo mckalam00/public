@@ -49,7 +49,7 @@ export const mountBuyer = (store: Store, config: Config, cal: Calendar): void =>
     const found = rank(store.fleet(), state.filters, cal);
     el('count', HTMLElement).textContent = `조건에 맞는 장비 ${found.length}대`;
     patch(el('cards', HTMLElement), found.length
-      ? found.map(({ e, rate }) => card(e, rate, cal)).join('')
+      ? found.map(({ e, rate }) => card(e, rate, cal, state.filters.from)).join('')
       : '<li class="blank"><h3>조건에 맞는 장비가 없습니다</h3><p>기간을 줄이거나 지역·규격 조건을 풀어 보세요.</p></li>');
   };
   const drawBooking = (): void => {
@@ -73,11 +73,11 @@ export const mountBuyer = (store: Store, config: Config, cal: Calendar): void =>
     drawRequests();
   };
 
-  const act = (name: string, v: string): void => {
+  const act = (name: string, v: string, unit?: string, date?: string): void => {
     if (name === 'open') {
       const e = store.fleet().find(x => x.id === v);
       if (!e) return;
-      state = openDetail(state, e, cal);
+      state = openDetail(state, e, cal, unit, date);
       el('dtitle', HTMLElement).textContent = e.name;
       el('info', HTMLElement).innerHTML = infoView(e, cal);
       drawBooking();
@@ -97,7 +97,7 @@ export const mountBuyer = (store: Store, config: Config, cal: Calendar): void =>
 
   document.addEventListener('click', ev => {
     const b = ev.target instanceof Element ? ev.target.closest<HTMLElement>('[data-act]') : null;
-    if (b) act(b.dataset['act'] ?? '', b.dataset['v'] ?? '');
+    if (b) act(b.dataset['act'] ?? '', b.dataset['v'] ?? '', b.dataset['u'], b.dataset['d']);
   });
   dialog.addEventListener('close', () => { state = { ...state, openId: null }; });
   const search = el('search', HTMLFormElement);
