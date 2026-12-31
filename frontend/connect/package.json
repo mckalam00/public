@@ -1,0 +1,11 @@
+{
+  "name": "gongsaero-connect",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && cp -r index.html css data dist/",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "start": "npm run build && http-server dist -c-1"
+  },
+  "devDependencies": { "http-server": "^14.1.1", "typescript": "^5.6.0" }
+}

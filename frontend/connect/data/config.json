@@ -1,0 +1,8 @@
+{
+  "equipmentUrl": "data/equipment.sample.json",
+  "holidaysUrl": "data/holidays.json",
+  "leadDays": 1,
+  "monthsAhead": 3,
+  "monthRateFromDays": 15,
+  "monthRateDays": 25
+}

@@ -1,0 +1,61 @@
+dialog{width:min(1120px,100%);max-width:100%;height:min(880px,94dvh);max-height:100dvh;border:0;border-radius:16px;padding:0;color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#04163ab3}
+.dhead{display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;padding:8px 8px 8px 22px;flex:none}
+.dhead h2{font-size:22px;font-weight:800}
+.dhead button{width:44px;height:44px;font-size:20px}
+.dhead button:focus-visible{outline-color:#fff;outline-offset:-4px}
+#dscroll{overflow-y:auto;flex:1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-content:start}
+.bookside{padding:20px 22px 28px}
+#info{background:var(--tint);padding-bottom:28px}
+#info>:not(.pic){margin-inline:20px}
+#info h3{font-size:18px;margin-block:20px 4px}
+.rows div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows dt{color:var(--sub)}
+.rows dd{font-weight:600}
+.career li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.career span{display:block;font-size:14px;color:var(--sub)}
+.check{font-size:14px;margin-top:18px;color:var(--sub)}
+.check b{color:var(--ok)}
+.units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#e9eef8;border-radius:10px;padding:4px}
+.units button{min-height:44px;border-radius:7px;font-weight:600;font-size:15px;padding:0 2px}
+.units [aria-pressed=true]{background:var(--navy);color:#fff}
+.hint{font-size:15px;color:var(--sub);margin:10px 0;min-height:1.5em}
+.cal-nav{display:flex;align-items:center;justify-content:center;gap:12px}
+.cal-nav h4{font-size:20px;min-width:8em;text-align:center}
+.cal-nav button{width:44px;height:44px;font-size:26px;border-radius:8px}
+.cal-nav button:hover:enabled{background:var(--tint)}
+.cal-nav button:disabled{opacity:.25}
+.dow,.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:4px}
+.dow span{text-align:center;font-size:14px;color:var(--sub)}
+.dow span:last-child,.cell:last-child>b,.hol>b{color:var(--warn)}
+.cell{display:flex;flex-direction:column;gap:2px;padding:3px;border:1px solid var(--line);border-radius:7px;text-align:center;background:#fff}
+.cell>b{font-size:14px;line-height:1.4}
+.cell.out{opacity:.5}
+.cell.anchor{outline:3px solid var(--orange)}
+button.cell:hover:enabled{border-color:var(--navy)}
+.s{display:block;font-style:normal;font-size:13px;line-height:22px;min-height:22px;border-radius:4px;padding:0;width:100%}
+button.s{min-height:32px}
+.s.open{background:#dfe9ff;color:var(--navy);font-weight:600}
+.s.booked{background:#e6e9f0;color:#5a6478;text-decoration:line-through}
+.s.off{background:none;color:#5a6478}
+.s.closed{background:none}
+.s.on{background:var(--orange);color:#1b0d00;font-weight:700}
+.week:has(button[data-act=week]:hover:enabled) .cell{border-color:var(--navy)}
+.months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.months button{border:1px solid var(--line);border-radius:10px;padding:14px;text-align:left;display:grid;gap:4px}
+.months button:hover:enabled{border-color:var(--navy)}
+.months button:disabled{opacity:.5}
+.months b{font-size:18px}
+.months .on{background:var(--orange);border-color:var(--orange);color:#1b0d00}
+.dots{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;margin-top:6px}
+.dots i{height:10px;border-radius:2px}
+.on .dots .open{background:var(--navy)}
+#book{border-top:2px solid var(--navy);margin-top:16px;padding-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#summary,#send{grid-column:1/-1}
+.sum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+.sum b{font-size:20px}
+.sum .amt b{font-size:26px}
+.alert{background:#fff0e5;color:#7a2a06;border-radius:8px;padding:10px 14px;margin-top:10px;font-size:15px}
+.empty{color:var(--sub)}
+@media(max-width:760px){dialog{height:100dvh;border-radius:0}#dscroll{grid-template-columns:minmax(0,1fr)}.bookside{padding:14px 12px 24px}.dow,.week{gap:2px}.cell{padding:2px}#book{grid-template-columns:minmax(0,1fr)}.units button{font-size:14px}}
