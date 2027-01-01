@@ -2,7 +2,10 @@ import type { Config, Equipment, Place, RequestSeed } from './types.js';
 
 export const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
+/** 공유용 단일 HTML에는 데이터가 같은 이름의 JSON 태그로 들어 있다. 파일로 열면 fetch가 막히므로 먼저 확인한다 */
 const getJson = async (url: string): Promise<unknown> => {
+  const embedded = document.getElementById(url);
+  if (embedded instanceof HTMLScriptElement) return JSON.parse(embedded.textContent ?? 'null');
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${url} 응답 오류 (${res.status})`);
   return res.json();
