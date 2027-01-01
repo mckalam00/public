@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc && cp -r index.html css data dist/",
+    "build": "tsc && node scripts/copy.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",
     "start": "npm run build && http-server dist -c-1",
     "share": "npm run build && node scripts/share.mjs"
